@@ -1,0 +1,361 @@
+---
+title: "HW2"
+author: "Helen Liu"
+date: "2026-04-22"
+output: html_document
+---
+### Load data
+```{r}
+df <- read.csv("/Users/helenliu/Downloads/nhis_2022.csv")
+df <- subset(df,select = -(1:12))
+```
+
+### Clean data
+```{r}
+#recode AGE 997 and 999 as missing
+df$AGE <- ifelse(df$AGE == 997, NA, df$AGE)
+df$AGE <- ifelse(df$AGE == 999, NA, df$AGE)
+#recode SEX 7 and 9 as missing and as factor
+df$SEX <- ifelse(df$SEX == 7, NA, df$SEX)
+df$SEX <- ifelse(df$SEX == 9, NA, df$SEX)
+df$SEX <- as.factor(df$SEX)
+#recode MARSTCUR as factor
+df$MARSTCUR <- as.factor(df$MARSTCUR)
+#recode EDUC 997 and 999 as missing  and as factor
+df$EDUC <- ifelse(df$EDUC == 997, NA, df$EDUC)
+df$EDUC <- ifelse(df$EDUC == 999, NA, df$EDUC)
+df$EDUC<- as.factor(df$EDUC)
+#recode HOURSWRK 97, 98 and 99 as missing
+df$HOURSWRK <- ifelse(df$HOURSWRK == 97, NA, df$HOURSWRK)
+df$HOURSWRK <- ifelse(df$HOURSWRK == 98, NA, df$HOURSWRK)
+df$HOURSWRK <- ifelse(df$HOURSWRK == 99, NA, df$HOURSWRK)
+#recode POVERTY as factor
+df$POVERTY<- as.factor(df$POVERTY)
+#recode HINOTVOCE 9 as missing and as factor
+df$HINOTCOVE <- ifelse(df$HINOTCOVE == 9, NA, df$HINOTCOVE)
+df$HINOTCOVE <- as.factor(df$HINOTCOVE)
+#recode HEIGHT 0, 96, 97, 98 and 99 as missing
+df$HEIGHT <- ifelse(df$HEIGHT == 0, NA, df$HEIGHT)
+df$HEIGHT <- ifelse(df$HEIGHT == 96, NA, df$HEIGHT)
+df$HEIGHT <- ifelse(df$HEIGHT == 97, NA, df$HEIGHT)
+df$HEIGHT <- ifelse(df$HEIGHT == 98, NA, df$HEIGHT)
+df$HEIGHT <- ifelse(df$HEIGHT == 99, NA, df$HEIGHT)
+#recode HEIGHT 0, 996, 997, and 999 as missing
+df$WEIGHT <- ifelse(df$WEIGHT == 0, NA, df$WEIGHT)
+df$WEIGHT <- ifelse(df$WEIGHT == 996, NA, df$WEIGHT)
+df$WEIGHT <- ifelse(df$WEIGHT == 997, NA, df$WEIGHT)
+df$WEIGHT <- ifelse(df$WEIGHT == 999, NA, df$WEIGHT)
+#recode BMICALC 996 as missing
+df$BMICALC <- ifelse(df$BMICALC == 996, NA, df$BMICALC)
+
+#recode CANCEREV 0, 7 and 9 as missing and as factor
+df$CANCEREV <- ifelse(df$CANCEREV == 0, NA, df$CANCEREV)
+df$CANCEREV <- ifelse(df$CANCEREV == 7, NA, df$CANCEREV)
+df$CANCEREV <- ifelse(df$CANCEREV == 9, NA, df$CANCEREV)
+df$CANCEREV <- as.factor(df$CANCEREV)
+#recode CHEARTDIEV 0, 7 and 9 as missing and as factor
+df$CHEARTDIEV <- ifelse(df$CHEARTDIEV == 0, NA, df$CHEARTDIEV)
+df$CHEARTDIEV <- ifelse(df$CHEARTDIEV == 7, NA, df$CHEARTDIEV)
+df$CHEARTDIEV <- ifelse(df$CHEARTDIEV == 9, NA, df$CHEARTDIEV)
+df$CHEARTDIEV <- as.factor(df$CHEARTDIEV)
+#recode DIABETICEV 0, 7 and 9 as missing and as factor
+df$DIABETICEV <- ifelse(df$DIABETICEV == 0, NA, df$DIABETICEV)
+df$DIABETICEV <- ifelse(df$DIABETICEV == 7, NA, df$DIABETICEV)
+df$DIABETICEV <- ifelse(df$DIABETICEV == 9, NA, df$DIABETICEV)
+df$DIABETICEV <- as.factor(df$DIABETICEV)
+#recode HEARTATTEV 0, 7 and 9 as missing and as factor
+df$HEARTATTEV <- ifelse(df$HEARTATTEV == 0, NA, df$HEARTATTEV)
+df$HEARTATTEV <- ifelse(df$HEARTATTEV == 7, NA, df$HEARTATTEV)
+df$HEARTATTEV <- ifelse(df$HEARTATTEV == 9, NA, df$HEARTATTEV)
+df$HEARTATTEV <- as.factor(df$HEARTATTEV)
+#recode STROKEV 0, 7 and 9 as missing and as factor
+df$STROKEV <- ifelse(df$STROKEV == 0, NA, df$STROKEV)
+df$STROKEV <- ifelse(df$STROKEV == 7, NA, df$STROKEV)
+df$STROKEV <- ifelse(df$STROKEV == 9, NA, df$STROKEV)
+df$STROKEV <- as.factor(df$STROKEV)
+
+#recode ALCANYNO 997/998/999 as missing and 996 as 0
+df$ALCANYNO <- ifelse(df$ALCANYNO == 996, 0, df$ALCANYNO)
+df$ALCANYNO <- ifelse(df$ALCANYNO == 997, NA, df$ALCANYNO)
+df$ALCANYNO <- ifelse(df$ALCANYNO == 998, NA, df$ALCANYNO)
+df$ALCANYNO <- ifelse(df$ALCANYNO == 999, NA, df$ALCANYNO)
+#recode ALCDAYSYR 996/997/998/999 as missing and 996 as 0
+df$ALCDAYSYR <- ifelse(df$ALCDAYSYR == 996, 0, df$ALCDAYSYR)
+df$ALCDAYSYR <- ifelse(df$ALCDAYSYR == 997, NA, df$ALCDAYSYR)
+df$ALCDAYSYR <- ifelse(df$ALCDAYSYR == 998, NA, df$ALCDAYSYR)
+df$ALCDAYSYR <- ifelse(df$ALCDAYSYR == 999, NA, df$ALCDAYSYR)
+#recode CIGDAYMO 96/97/98/99 as missing and 96 as 0
+df$CIGDAYMO <- ifelse(df$CIGDAYMO == 96, 0, df$CIGDAYMO)
+df$CIGDAYMO <- ifelse(df$CIGDAYMO == 97, NA, df$CIGDAYMO)
+df$CIGDAYMO <- ifelse(df$CIGDAYMO == 98, NA, df$CIGDAYMO)
+df$CIGDAYMO <- ifelse(df$CIGDAYMO == 99, NA, df$CIGDAYMO)
+#recode MOD10DMIN 996/997/998/999 as missing
+df$MOD10DMIN <- ifelse(df$MOD10DMIN == 996, NA, df$MOD10DMIN)
+df$MOD10DMIN <- ifelse(df$MOD10DMIN == 997, NA, df$MOD10DMIN)
+df$MOD10DMIN <- ifelse(df$MOD10DMIN == 998, NA, df$MOD10DMIN)
+df$MOD10DMIN <- ifelse(df$MOD10DMIN == 999, NA, df$MOD10DMIN)
+#recode VIG10DMIN 996/997/998/999 as missing
+df$VIG10DMIN <- ifelse(df$VIG10DMIN == 996, NA, df$VIG10DMIN)
+df$VIG10DMIN <- ifelse(df$VIG10DMIN == 997, NA, df$VIG10DMIN)
+df$VIG10DMIN <- ifelse(df$VIG10DMIN == 998, NA, df$VIG10DMIN)
+df$VIG10DMIN <- ifelse(df$VIG10DMIN == 999, NA, df$VIG10DMIN)
+#recode FRUTNO 997/998/999 as missing and 996 as 0
+df$FRUTNO <- ifelse(df$FRUTNO== 996, 0, df$FRUTNO)
+df$FRUTNO <- ifelse(df$FRUTNO== 997, NA, df$FRUTNO)
+df$FRUTNO <- ifelse(df$FRUTNO== 998, NA, df$FRUTNO)
+df$FRUTNO <- ifelse(df$FRUTNO== 999, NA, df$FRUTNO)
+#recode VEGENO 997/998/999 as missing and 996 as 0
+df$VEGENO <- ifelse(df$VEGENO == 996, 0, df$VEGENO)
+df$VEGENO <- ifelse(df$VEGENO == 997, NA, df$VEGENO)
+df$VEGENO <- ifelse(df$VEGENO == 998, NA, df$VEGENO)
+df$VEGENO <- ifelse(df$VEGENO == 999, NA, df$VEGENO)
+#recode JUICEMNO 997/998/999 as missing and 996 as 0
+df$JUICEMNO <- ifelse(df$JUICEMNO == 996, 0, df$JUICEMNO)
+df$JUICEMNO <- ifelse(df$JUICEMNO == 997, NA, df$JUICEMNO)
+df$JUICEMNO <- ifelse(df$JUICEMNO == 998, NA, df$JUICEMNO)
+df$JUICEMNO <- ifelse(df$JUICEMNO == 999, NA, df$JUICEMNO)
+#recode SALADSNO 997/998/999 as missing and 996 as 0
+df$SALADSNO <- ifelse(df$SALADSNO == 996, 0, df$SALADSNO)
+df$SALADSNO <- ifelse(df$SALADSNO == 997, NA, df$SALADSNO)
+df$SALADSNO <- ifelse(df$SALADSNO == 998, NA, df$SALADSNO)
+df$SALADSNO <- ifelse(df$SALADSNO == 999, NA, df$SALADSNO)
+#recode BEANNO 997/998/999 as missing and 996 as 0
+df$BEANNO <- ifelse(df$BEANNO == 996, 0, df$BEANNO)
+df$BEANNO <- ifelse(df$BEANNO == 997, NA, df$BEANNO)
+df$BEANNO <- ifelse(df$BEANNO == 998, NA, df$BEANNO)
+df$BEANNO <- ifelse(df$BEANNO == 999, NA, df$BEANNO)
+#recode SALSAMNO 997/998/999 as missing and 996 as 0
+df$SALSAMNO <- ifelse(df$SALSAMNO == 996, 0, df$SALSAMNO)
+df$SALSAMNO <- ifelse(df$SALSAMNO == 997, NA, df$SALSAMNO)
+df$SALSAMNO <- ifelse(df$SALSAMNO == 998, NA, df$SALSAMNO)
+df$SALSAMNO <- ifelse(df$SALSAMNO == 999, NA, df$SALSAMNO)
+#recode TOMSAUCEMNO 997/998/999 as missing and 996 as 0
+df$TOMSAUCEMNO <- ifelse(df$TOMSAUCEMNO == 996, 0, df$TOMSAUCEMNO)
+df$TOMSAUCEMNO <- ifelse(df$TOMSAUCEMNO == 999, NA, df$TOMSAUCEMNO)
+df$TOMSAUCEMNO <- ifelse(df$TOMSAUCEMNO == 997, NA, df$TOMSAUCEMNO)
+df$TOMSAUCEMNO <- ifelse(df$TOMSAUCEMNO == 998, NA, df$TOMSAUCEMNO)
+#recode SODAPNO 997/998/999 as missing and 996 as 0
+df$SODAPNO <- ifelse(df$SODAPNO == 996, 0, df$SODAPNO)
+df$SODAPNO <- ifelse(df$SODAPNO == 997, NA, df$SODAPNO)
+df$SODAPNO <- ifelse(df$SODAPNO == 998, NA, df$SODAPNO)
+df$SODAPNO <- ifelse(df$SODAPNO == 999, NA, df$SODAPNO)
+#recode FRIESPNO 997/998/999 as missing and 996 as 0
+df$FRIESPNO <- ifelse(df$FRIESPNO == 996, 0, df$FRIESPNO)
+df$FRIESPNO <- ifelse(df$FRIESPNO == 997, NA, df$FRIESPNO)
+df$FRIESPNO <- ifelse(df$FRIESPNO == 998, NA, df$FRIESPNO)
+df$FRIESPNO <- ifelse(df$FRIESPNO == 999, NA, df$FRIESPNO)
+#recode SPORDRMNO 997/998/999 as missing and 996 as 0
+df$SPORDRMNO <- ifelse(df$SPORDRMNO == 996, 0, df$SPORDRMNO)
+df$SPORDRMNO <- ifelse(df$SPORDRMNO == 997, NA, df$SPORDRMNO)
+df$SPORDRMNO <- ifelse(df$SPORDRMNO == 998, NA, df$SPORDRMNO)
+df$SPORDRMNO <- ifelse(df$SPORDRMNO == 999, NA, df$SPORDRMNO)
+#recode FRTDRINKMNO 997/998/999 as missing and 996 as 0
+df$FRTDRINKMNO <- ifelse(df$FRTDRINKMNO == 996, 0, df$FRTDRINKMNO)
+df$FRTDRINKMNO <- ifelse(df$FRTDRINKMNO == 997, NA, df$FRTDRINKMNO)
+df$FRTDRINKMNO <- ifelse(df$FRTDRINKMNO == 998, NA, df$FRTDRINKMNO)
+df$FRTDRINKMNO <- ifelse(df$FRTDRINKMNO == 999, NA, df$FRTDRINKMNO)
+#recode COFETEAMNO 997/998/999 as missing and 996 as 0
+df$COFETEAMNO <- ifelse(df$COFETEAMNO == 996, 0, df$COFETEAMNO)
+df$COFETEAMNO <- ifelse(df$COFETEAMNO == 997, NA, df$COFETEAMNO)
+df$COFETEAMNO <- ifelse(df$COFETEAMNO == 998, NA, df$COFETEAMNO)
+df$COFETEAMNO <- ifelse(df$COFETEAMNO == 999, NA, df$COFETEAMNO)
+#recode POTATONO 997/998/999 as missing and 996 as 0
+df$CPOTATONO <- ifelse(df$POTATONO == 996, 0, df$POTATONO)
+df$CPOTATONO <- ifelse(df$POTATONO == 997, NA, df$POTATONO)
+df$CPOTATONO <- ifelse(df$POTATONO == 998, NA, df$POTATONO)
+df$CPOTATONO <- ifelse(df$POTATONO == 999, NA, df$POTATONO)
+#recode PIZZANO 997/998/999 as missing and 996 as 0
+df$PIZZANO <- ifelse(df$PIZZANO == 996, 0, df$PIZZANO)
+df$PIZZANO <- ifelse(df$PIZZANO == 997, NA, df$PIZZANO)
+df$PIZZANO <- ifelse(df$PIZZANO == 998, NA, df$PIZZANO)
+df$PIZZANO <- ifelse(df$PIZZANO == 999, NA, df$PIZZANO)
+
+#recode HRSLEEP 97/98/99 as missing
+df$HRSLEEP <- ifelse(df$HRSLEEP == 97, NA, df$HRSLEEP)
+df$HRSLEEP <- ifelse(df$HRSLEEP == 98, NA, df$HRSLEEP)
+df$HRSLEEP <- ifelse(df$HRSLEEP == 99, NA, df$HRSLEEP)
+
+#recode CVDSHT 7/8/9 as missing
+df$CVDSHT <- ifelse(df$CVDSHT == 7, NA, df$CVDSHT)
+df$CVDSHT <- ifelse(df$CVDSHT == 8, NA, df$CVDSHT)
+df$CVDSHT <- ifelse(df$CVDSHT == 9, NA, df$CVDSHT)
+```
+
+
+### Create a training and test set based on Adults
+```{r}
+df <- subset(df, AGE >= 18)
+set.seed(1)
+training <- sample(1:nrow(df), nrow(df)/2)
+df.training <- df[training, ]
+df.test <-df[-training, ]
+```
+
+```{r}
+library(e1071)
+```
+
+### Fit SVM models to predict whether (told) had a canser (CANCEREV)
+About 14.27% of observations have reported ever being told they had cancer, indicating class imlabalnce between no-cancer class and cancer history classes.
+
+First, a linear/support vector classifier (SVC) was fitted using the default cost value (the model will be fine tuned later). The predictors were selected based on previous research, include AGE, CIGDAYMO (Number of days smoked in past 30 days),  ALCANYNO ((Frequency drank alcohol in past year), MOD10DMIN (Duration of moderate activity 10+ minutes: Minutes), VIG10DMIN (Duration of vigorous activity 10+ minutes: Minutes), and HRSLEEP(Usual hours sleep per day).
+```{r}
+vars <- c("CANCEREV", "AGE", "CIGDAYMO", "ALCANYNO", "VIG10DMIN", "MOD10DMIN","HRSLEEP")
+df.training.clean <- na.omit(df.training[, vars])
+df.test.clean <- na.omit(df.test[, vars])
+lr.svm <- svm(CANCEREV ~., data = df.training.clean, kernel = "linear", scale = TRUE)
+summary(lr.svm)
+table(lr.svm$fitted, df.training.clean$CANCEREV)
+ypred <- predict(lr.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+```
+The linear SVC model did not successful detect cancer cases, as it classified all observations into the no-cancer class (CANCEREV = 1). One possible explanation is that the true boundary is not linear. As the next step, a radial and a polynomial Support Vector Machine (SVM) models were fitted using the same set of predictors and the default cost/gamma values.
+
+```{r}
+rd.svm <- svm(CANCEREV ~ ., data = df.training.clean, kernel = "radial", scale = TRUE)
+table(rd.svm$fitted, df.training.clean$CANCEREV)
+ypred <- predict(rd.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+```
+
+Please note that here I fitted polynomial SVMs with degree 2 and degree 3 separately, rather than using tune(), because full cross-validation over many combinations was computationally expensive and often produced maximum iteration warnings. Degree 2 and degree 3 were chosen because they allow some nonlinear structure while avoiding the instability of higher-degree polynomial kernels.
+```{r}
+#degree = 2
+poly.svm <- svm(CANCEREV ~ ., data = df.training.clean, kernel = "polynomial", degree = 2, scale = TRUE)
+table(poly.svm$fitted, df.training.clean$CANCEREV)
+ypred <- predict(poly.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+#degree = 3
+poly.svm <- svm(CANCEREV ~ ., data = df.training.clean, kernel = "polynomial", degree = 3, scale = TRUE)
+table(poly.svm$fitted, df.training.clean$CANCEREV)
+ypred <- predict(poly.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+```
+
+The non-linear SVM models usingt the same set of predictors did not successfully detect cancer cases, either. Almost all observations were classified into the no-cancer class. This is likely related to class imbalance, as only about 14% of observations reported a cancer history where 86% did not. As a result, the SVM models can minimize total error by predicting most or all observations as no cancer, which already produce a relatively high prediction accuracy.
+
+To address this imbalance, class-weighted SVM was adopted. Several sources suggested that  assigning larger weights to the minority class is a common approach for imbalanced class in SVM. Hence, in the next models, the no-cancer class will be assigned a weight of 1 and the cancer history class will be assigned a weight of 6 (86/14), approximately reflecting the ratio of the majority class to the minority class. In this way, misclassiying a cancer case will be penalized about 6 times more heavily than misclassiying a no-cancer case, encouraging the model to give more attention to the minority class and helping offset the imbalance in the data.
+
+Reference:
+Alberto Fernández, Salvador García, Mikel Galar, Ronaldo C. Prati, Bartosz Krawczyk, and Francisco Herrera. Learning from Imbalanced Data Sets. Cham, Switzerland: Springer, 2018.
+Jason Brownlee. “Cost-Sensitive SVM for Imbalanced Classification.” Machine Learning Mastery, August 21, 2020. https://machinelearningmastery.com/cost-sensitive-svm-for-imbalanced-classification/
+
+```{r}
+df.test.clean <- na.omit(df.test[, vars])
+lr.svm <- svm(CANCEREV ~., data = df.training.clean, kernel = "linear", scale = TRUE, class.weights =c("1" = 1, "2" = 6))
+summary(lr.svm)
+```
+
+After applying class weights, the linear/SVC model was able to detect cancer cases instead of classifying all observations as no cancer. The next step is to fine tune the weighted linear/SVC model by using cross-validation to select the optimal cost value.
+
+```{r}
+set.seed(1)
+tune.out <- tune(svm, CANCEREV ~., data = df.training.clean, kernel = "linear",
+                 scale = TRUE, class.weights =c("1" = 1, "2" = 6),
+                 ranges = list(cost = c(0.001, 0.01, 0.1, 0.5, 1, 5, 10)))
+summary(tune.out)
+```
+
+```{r}
+lr.svm <- tune.out$best.model
+#Calculate training error
+table(lr.svm$fitted, df.training.clean$CANCEREV)
+(3919+364)/13157
+# Calculate test error
+ypred <- predict(lr.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+(4045+355)/13182
+1289/(1289+364)
+1288/(1288+355)
+```
+
+The result of tuning indicate that the lowest cross-validation error rate (0.3265) is achieved when cost = 10. Using this optimal cost value, the weighted linear SVC has an overall training error of 32.55% and an overall test error of 33.38%. Specifically, the model detected 77.98% of cancer cases in the training data and 78.39% of cancer cases in the test set.
+
+Next, a radial kernel SVM was fitted and tuned the cost and gamma value to identify the best performing model
+```{r}
+set.seed(1)
+tune.out1 <- tune(svm, CANCEREV ~., data = df.training.clean, kernel = "radial",
+                 scale = TRUE, class.weights =c("1" = 1, "2" = 6),
+                 ranges = list(cost = c(0.01, 0.1, 1, 5, 10),
+                                gamma = c(0.01, 0.1, 1, 5, 10)))
+summary(tune.out1)
+```
+
+
+```{r}
+rd.svm <- tune.out1$best.model
+#Calculate training error
+table(rd.svm$fitted, df.training.clean$CANCEREV)
+(878+1247)/13157
+# Calculate test error
+ypred <- predict(rd.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+(945+1286)/13182
+406/(1247+406)
+357/(1286+357)
+```
+
+The result of tuning indicate that the lowest cross-validation error rate (0.1593) was achieved when cost = 0.01 and gamma = 10. The radial kernel SVM model with optimal cost and gamma values had an overall training error of 16.13% and an overall test error of 16.92%, both lower than the errors from the weighted linear SVC model. 
+
+However, the radial kernel model performed poorly in detecting cancer cases. Among observations who actually reported a cancer history, the radial model identified only 24.56% in the training set and 21.73% in the test set. This was much lower than the cancer detection rated from the weighted linear SVC, which identified 77.98% (training) and 78.39% (test) of cancer cases.
+
+In the end, a polynomial kernel SVM model was fitted and tuned to identify the optimal cost, degree, and gamma values .Because polynomial SVM tuning was computationally expensive on the full training set, a random subset of teh training data will be created to perform tuning. After selecting the best cost, gama, and degree values from this subset, the final polynomial SVM will be refitted on the full training set.
+
+```{r}
+set.seed(1)
+tuning <- sample(1:nrow(df.training.clean), size = 3000)
+df.tune <- df.training.clean[tuning, ]
+tune.out2 <- tune(svm, CANCEREV ~., data = df.tune, kernel = "polynomial",
+                 scale = TRUE, class.weights =c("1" = 1, "2" = 6),
+                 ranges = list(cost = c(0.01, 0.1, 1, 10),
+                               gamma = c(0.01, 0.1, 1, 10),
+                               degree = c(2, 3)),
+                 tunecontrol = tune.control(cross = 5))
+summary(tune.out2)
+```
+
+The result of tuning indicate that the lowest cross-validation error rate (0.12) was achieved when cost = 0.1, degree = 2, and gamma = 0.01. Now refit the polynomial SVM on the full training set using the optimal values:
+
+```{r}
+poly.svm <- svm(CANCEREV ~., data = df.training.clean, kernel = "polynomial",
+                 scale = TRUE, class.weights =c("1" = 1, "2" = 6),
+                cost = 0.1, gamma = 0.01, degree = 2)
+```
+
+```{r}
+#Calculate training error
+table(poly.svm$fitted, df.training.clean$CANCEREV)
+(30+1645)/13157
+# Calculate test error
+ypred <- predict(poly.svm, df.test.clean)
+table(predict = ypred, truth = df.test.clean$CANCEREV)
+(51+1630)/13182
+8/(8+1645)
+13/(1630+13)
+```
+
+
+The polynomial kernel SVM model with optimal cost, gamma, and degree values had an overall training error of 12.73% and an overall test error of 12.75%, both lower than the errors from the weighted linear SVC model and the radial SVM. 
+
+However, the polynomial kernel model performed even more poorly in detecting cancer cases. Among observations who actually reported a cancer history, the polynomial model identified only 0.48% of cancer cases in the training set and 0.79% in the test set. This was much lower than the cancer detection rate from the weighted linear SVC (77.98% in the training set and 78.39% in the test set) and from the radial SVM (24.56% in the training set and 21.73% in the test set).
+
+The results suggested that the nonlinear kernel SVM overfit the training data by drawing overly complex or flexible boundaries that failed to detect unseen cancer cases. The weighted linear SVC model successfully identify a linear boundary and prioritized detecting minority group. Although this resulted in a lower overall accuracy rate (66.62%) due to an increase in false positives,it achieved a satisfactory sensitivity (78.39%). In the context of medical screening, minimizing false negative (missed cancer cases) is important. Therefore, despite its lower overall accuracy, the weighted SVC is the best performed model for this specific project. 
+
+```{r}
+plot_dat <- df.training.clean[, c("CANCEREV", "AGE", "ALCANYNO")]
+plot_dat <- na.omit(plot_dat)
+
+plot_svm <- svm(
+  CANCEREV ~ AGE + ALCANYNO,
+  data = plot_dat,
+  kernel = "linear",
+  scale = TRUE,
+  class.weights = c("1" = 1, "2" = 6),
+  cost = 10
+)
+
+plot(plot_svm, plot_dat, ALCANYNO ~ AGE, color.palette = function(n) c("lightgrey", "darkred"))
+
+```
+
+```
